@@ -1,0 +1,22 @@
+declare const API_BASE_URL: string;
+export const API_ENDPOINTS: {
+    DEVICES: string;
+    SCAN: string;
+    TOPOLOGY: string;
+    SPEEDTEST: string;
+    SETTINGS: string;
+    DISCOVERY: string;
+    LOGS: string;
+    LOGS_ANALYZE_DB: string;
+    LOGS_ANALYZE_UPLOAD: string;
+    LOGS_ANALYSIS_LATEST: string;
+    MONITORS: string;
+    AUTH: string;
+    ORGANIZATIONS: string;
+    USERS: string;
+    TRAFFIC_WS: string;
+    NOTIFICATIONS: string;
+    REPORTS: string;
+    SIMULATION: string;
+};
+export default API_BASE_URL;

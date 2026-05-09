@@ -1,0 +1,73 @@
+{
+  "priority_rules": [
+    {
+      "type": "firewall",
+      "match_any": {
+        "vendor": ["fortinet", "palo alto", "sophos", "checkpoint", "pfsense"],
+        "os_family": ["firewall", "fortios", "pan-os"],
+        "hostname": ["fw", "firewall", "-fw-"]
+      }
+    },
+    {
+      "type": "switch",
+      "match_any": {
+        "vendor": ["cisco", "hp", "aruba", "juniper", "huawei", "dell", "tplink", "d-link"],
+        "os_family": ["switch", "ios", "procurve", "vrp"],
+        "hostname": ["sw", "switch", "-sw-"]
+      },
+      "required_context": "is_network_device" 
+    },
+    {
+      "type": "router",
+      "match_any": {
+        "vendor": ["cisco", "juniper", "mikrotik", "ubiquiti"],
+        "os_family": ["router", "ios", "routeros"],
+        "hostname": ["router", "gw", "gateway", "-rt-"]
+      }
+    },
+    {
+      "type": "access-point",
+      "match_any": {
+        "vendor": ["ubiquiti", "aruba", "ruckus", "tplink"],
+        "hostname": ["ap", "wlan", "wifi", "access-point"]
+      }
+    },
+    {
+      "type": "printer",
+      "match_any": {
+        "vendor": ["hp", "canon", "epson", "xerox", "brother", "kyocera", "ricoh"],
+        "os_family": ["printer", "laserjet"],
+        "hostname": ["printer", "yazici", "copier"]
+      }
+    },
+    {
+      "type": "server",
+      "match_any": {
+        "os_family": ["linux", "windows server", "esxi", "vmware", "freebsd", "solaris"],
+        "hostname": ["srv", "server", "dc", "domain", "sql", "db", "app"]
+      }
+    },
+    {
+      "type": "camera",
+      "match_any": {
+        "vendor": ["hikvision", "dahua", "axis", "sony"],
+        "hostname": ["cam", "kamera", "ipcam", "cctv"]
+      }
+    },
+    {
+      "type": "mobile",
+      "match_any": {
+        "vendor": ["apple", "samsung", "xiaomi", "huawei", "oppo"],
+        "os_family": ["android", "ios", "iphone", "ipad"]
+      }
+    },
+    {
+      "type": "desktop",
+      "match_any": {
+        "os_family": ["windows"],
+        "hostname": ["pc", "desktop", "laptop", "nb"]
+      }
+    }
+  ]
+}
+

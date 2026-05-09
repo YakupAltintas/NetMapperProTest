@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: netmapper_db_prod
+    environment:
+      POSTGRES_USER: netmapper
+      POSTGRES_PASSWORD: secure_password_prod_123!
+      POSTGRES_DB: netmapper_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - netmapper_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netmapper"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: 
+      context: ./backend
+    container_name: netmapper_backend_prod
+    environment:
+      - DATABASE_URL=postgresql://netmapper:secure_password_prod_123!@db:5432/netmapper_db
+      - ENV=production
+      - CORS_ORIGINS=http://localhost,http://localhost:80
+      - APP_HOST=0.0.0.0
+      - APP_PORT=5555
+    ports:
+      - "5555:5555"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - netmapper_network
+    restart: unless-stopped
+    volumes:
+      - ./backend/logs:/app/logs
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_URL=http://localhost:5555
+        - VITE_WS_URL=ws://localhost:5555
+    container_name: netmapper_frontend_prod
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - netmapper_network
+    restart: unless-stopped
+
+networks:
+  netmapper_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+

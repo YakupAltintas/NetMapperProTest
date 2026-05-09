@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: netmapper-backend
+    ports:
+      - "5555:5555"
+    volumes:
+      - ./backend:/app
+      - backend_data:/app/data
+    environment:
+      - CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+      # Varsayılan veritabanı SQLite olsun; Postgres yoksa container crash etmesin
+      - DATABASE_URL=sqlite:///./netmapper.db
+    restart: unless-stopped
+    # Network mode 'host' might be needed for advanced scanning features (ARP/Sniffing)
+    # network_mode: host 
+
+  frontend:
+    build: ./frontend
+    container_name: netmapper-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_data:
+
